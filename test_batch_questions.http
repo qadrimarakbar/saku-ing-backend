@@ -1,0 +1,81 @@
+### Test Batch Create Questions - Array Format (using existing POST endpoint)
+POST http://localhost:3000/questions
+Content-Type: application/json
+
+[
+  {
+    "theme_id": 2,
+    "level": "elementary",
+    "english": "This is my father.",
+    "indonesia": "Ini ayahku.",
+    "word_by_word": [
+      { "english_word": "this", "indonesian_translation": "ini" },
+      { "english_word": "is", "indonesian_translation": "adalah" },
+      { "english_word": "my", "indonesian_translation": "saya" },
+      { "english_word": "ayah", "indonesian_translation": "father" }
+    ]
+  },
+  {
+    "theme_id": 2,
+    "level": "elementary",
+    "english": "Do you have any brothers?",
+    "indonesia": "Apakah kamu punya saudara laki-laki?",
+    "word_by_word": [
+      { "english_word": "do", "indonesian_translation": "apakah" },
+      { "english_word": "you", "indonesian_translation": "kamu" },
+      { "english_word": "have", "indonesian_translation": "punya" },
+      { "english_word": "any", "indonesian_translation": "beberapa" },
+      { "english_word": "brothers", "indonesian_translation": "saudara" }
+    ]
+  }
+]
+
+### Test Batch Create Questions - Object Format (using dedicated batch endpoint)
+POST http://localhost:3000/questions/batch
+Content-Type: application/application/json
+
+{
+  "questions": [
+    {
+      "theme_id": 2,
+      "level": "elementary",
+      "english": "She is my sister.",
+      "indonesia": "Dia adalah adikku.",
+      "word_by_word": [
+        { "english_word": "she", "indonesian_translation": "dia" },
+        { "english_word": "is", "indonesian_translation": "adalah" },
+        { "english_word": "my", "indonesian_translation": "saya" },
+        { "english_word": "sister", "indonesian_translation": "adik" }
+      ]
+    },
+    {
+      "theme_id": 2,
+      "level": "elementary",
+      "english": "How old are you?",
+      "indonesia": "Berapa umur kamu?",
+      "word_by_word": [
+        { "english_word": "how", "indonesian_translation": "berapa" },
+        { "english_word": "old", "indonesian_translation": "tua" },
+        { "english_word": "are", "indonesian_translation": "adalah" },
+        { "english_word": "you", "indonesian_translation": "kamu" }
+      ]
+    }
+  ]
+}
+
+### Test Single Create Question (existing functionality)
+POST http://localhost:3000/questions
+Content-Type: application/json
+
+{
+  "theme_id": 2,
+  "level": "elementary",
+  "english": "Where do you live?",
+  "indonesia": "Di mana kamu tinggal?",
+  "word_by_word": [
+    { "english_word": "where", "indonesian_translation": "di mana" },
+    { "english_word": "do", "indonesian_translation": "apakah" },
+    { "english_word": "you", "indonesian_translation": "kamu" },
+    { "english_word": "live", "indonesian_translation": "tinggal" }
+  ]
+}

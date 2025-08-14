@@ -1,0 +1,27 @@
+### Login User
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "qadri.dev@gmail.com",
+    "password": "123456"
+}
+
+### Register User
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "email": "qadri.dev@gmail.com",
+    "password": "123456"
+}
+
+### Me (using cookie)
+GET http://localhost:3000/auth/me
+Content-Type: application/json
+#Cookie: jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTc1MjExMTkzNywiZXhwIjoxNzUyMTk4MzM3fQ.4RkdouiqGQT560ltkxHdbb1kf9Ze5EpzIwLL93q2r0w
+
+### Logout User
+POST http://localhost:3000/auth/logout
+Content-Type: application/json
+#Cookie: jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTc1MjExMTkzNywiZXhwIjoxNzUyMTk4MzM3fQ.4RkdouiqGQT560ltkxHdbb1kf9Ze5EpzIwLL93q2r0w

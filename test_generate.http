@@ -1,0 +1,42 @@
+### Generate Questions with AI
+POST http://localhost:3000/generate-request
+Content-Type: application/json
+
+{
+    "theme": "Kalimat Positif, Negatif, dan Tanya",
+    "level": "Upper-Intermediate",
+    "skips": [
+        "Excuse me",
+        "See you later",
+        "How are you",
+        "Thank you",
+        "Good morning",
+        "Good afternoon",
+        "Good bye",
+        "What is your name",
+        "Hi I am",
+        "Hello my name is"
+    ]
+}
+
+### Generate Questions with AI (Minimal)
+POST http://localhost:3000/generate-request
+Content-Type: application/json
+
+{
+    "theme": "Daily Activities",
+    "level": "Beginner"
+}
+
+### Generate Questions with AI (Different Theme)
+POST http://localhost:3000/generate-request
+Content-Type: application/json
+
+{
+    "theme": "Food and Drinks",
+    "level": "Intermediate",
+    "skips": [
+        "I'm hungry",
+        "I'm thirsty"
+    ]
+}

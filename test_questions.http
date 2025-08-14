@@ -1,0 +1,82 @@
+### Create Question Theme First
+POST http://localhost:3000/question-themes
+Content-Type: application/json
+
+{
+    "name": "Greetings and Introductions"
+}
+
+### Get All Question Themes
+GET http://localhost:3000/question-themes
+
+### Create Question
+POST http://localhost:3000/questions
+Content-Type: application/json
+
+{
+    "theme_id": 2,
+    "level": "Elementary",
+    "english": "Hi, how are you?",
+    "indonesia": "Hai, apa kabar?",
+    "word_by_word": [
+      { "english_word": "Hi", "indonesian_translation": "Hai" },
+      { "english_word": "how", "indonesian_translation": "bagaimana" },
+      { "english_word": "you", "indonesian_translation": "kamu" }
+    ]
+}
+
+### Get All Questions
+GET http://localhost:3000/questions
+
+
+### Get All Questions with pagination and filters
+GET http://localhost:3000/questions?page=1&limit=5&theme=Greetings&level=Beginner
+
+### Get Questions with Pagination
+GET http://localhost:3000/questions?page=1&limit=10&theme=2&level=elementary&search=my cousin
+
+### Get Question by ID
+GET http://localhost:3000/questions/1
+
+
+### Get Questions by Theme Name
+GET http://localhost:3000/questions/theme/Greetings and Introductions
+
+
+### Get Questions by Theme ID
+GET http://localhost:3000/questions/theme-id/2
+
+
+### Get Questions by Level
+GET http://localhost:3000/questions/level/Beginner
+
+
+### Update Question
+PATCH http://localhost:3000/questions/11
+Content-Type: application/json
+
+{
+    "theme_id": 2,
+    "level": "Elementary",
+    "english": "Hi, how are you?",
+    "indonesia": "Hai, apa kabar?",
+    "word_by_word": [
+      { "english_word": "you", "indonesian_translation": "kamu" }
+    ]
+}
+
+### Update Question Theme
+PATCH http://localhost:3000/question-themes/1
+Content-Type: application/json
+
+{
+    "name": "Updated Greetings"
+}
+
+### Delete Question
+DELETE http://localhost:3000/questions/3
+
+
+### Delete Question Theme
+DELETE http://localhost:3000/question-themes/1
+
