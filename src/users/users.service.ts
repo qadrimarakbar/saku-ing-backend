@@ -5,20 +5,20 @@ import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-    constructor(
-        @InjectRepository(User)
-        private usersRepository: Repository<User>,
-    ) { }
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
 
-    findByEmail(email: string) {
-        return this.usersRepository.findOne({ where: { email } });
-    }
+  findByEmail(email: string) {
+    return this.usersRepository.findOne({ where: { email } });
+  }
 
-    findById(id: number) {
-        return this.usersRepository.findOne({ where: { id } });
-    }
+  findById(id: number) {
+    return this.usersRepository.findOne({ where: { id } });
+  }
 
-    create(user: Partial<User>) {
-        return this.usersRepository.save(user);
-    }
+  create(user: Partial<User>) {
+    return this.usersRepository.save(user);
+  }
 }

@@ -1,34 +1,43 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  OneToMany,
+} from 'typeorm';
 import { QuestionTheme } from '../question-themes/question-theme.entity';
 import { WordTranslation } from './word-translation.entity';
 
 @Entity('questions')
 export class Question {
-    @PrimaryGeneratedColumn()
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column()
-    theme_id: number;
+  @Column()
+  theme_id: number;
 
-    @ManyToOne(() => QuestionTheme, theme => theme.questions, { eager: true })
-    @JoinColumn({ name: 'theme_id' })
-    theme: QuestionTheme;
+  @ManyToOne(() => QuestionTheme, (theme) => theme.questions, { eager: true })
+  @JoinColumn({ name: 'theme_id' })
+  theme: QuestionTheme;
 
-    @Column()
-    level: string;
+  @Column()
+  level: string;
 
-    @Column({ unique: true })
-    english: string;
+  @Column({ unique: true })
+  english: string;
 
-    @Column()
-    indonesia: string;
+  @Column()
+  indonesia: string;
 
-    @OneToMany(() => WordTranslation, wordTranslation => wordTranslation.question, { cascade: true })
-    wordTranslations: WordTranslation[];
+  @OneToMany(() => WordTranslation, (wordTranslation) => wordTranslation.question, { cascade: true })
+  wordTranslations: WordTranslation[];
 
-    @CreateDateColumn()
-    created_at: Date;
+  @CreateDateColumn()
+  created_at: Date;
 
-    @UpdateDateColumn()
-    updated_at: Date;
+  @UpdateDateColumn()
+  updated_at: Date;
 }

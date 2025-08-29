@@ -5,21 +5,21 @@ import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-    constructor(
-        @InjectRepository(User)
-        private repo: Repository<User>,
-    ) { }
+  constructor(
+    @InjectRepository(User)
+    private repo: Repository<User>,
+  ) {}
 
-    create(email: string, password: string) {
-        const user = this.repo.create({ email, password });
-        return this.repo.save(user);
-    }
+  create(email: string, password: string) {
+    const user = this.repo.create({ email, password });
+    return this.repo.save(user);
+  }
 
-    findByEmail(email: string) {
-        return this.repo.findOne({ where: { email } });
-    }
+  findByEmail(email: string) {
+    return this.repo.findOne({ where: { email } });
+  }
 
-    findById(id: number) {
-        return this.repo.findOne({ where: { id }, select: ['email', 'createdAt'] });
-    }
+  findById(id: number) {
+    return this.repo.findOne({ where: { id }, select: ['email', 'createdAt'] });
+  }
 }

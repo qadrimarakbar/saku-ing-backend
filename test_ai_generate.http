@@ -1,0 +1,10 @@
+
+
+### Generate New Questions
+POST http://localhost:3000/generate-request/new
+Content-Type: application/json
+
+{
+    "theme": "Math",
+    "level": "easy"
+}

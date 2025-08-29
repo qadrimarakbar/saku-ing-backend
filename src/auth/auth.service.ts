@@ -5,26 +5,26 @@ import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-    constructor(
-        private usersService: UsersService,
-        private jwtService: JwtService,
-    ) { }
+  constructor(
+    private usersService: UsersService,
+    private jwtService: JwtService,
+  ) {}
 
-    async register(email: string, password: string) {
-        const hashed = await bcrypt.hash(password, 10);
-        return this.usersService.create({ email, password: hashed });
-    }
+  async register(email: string, password: string) {
+    const hashed = await bcrypt.hash(password, 10);
+    return this.usersService.create({ email, password: hashed });
+  }
 
-    async login(email: string, password: string) {
-        const user = await this.usersService.findByEmail(email);
-        if (!user || !(await bcrypt.compare(password, user.password))) {
-            throw new UnauthorizedException('Invalid credentials');
-        }
-        const payload = { sub: user.id };
-        return this.jwtService.sign(payload);
+  async login(email: string, password: string) {
+    const user = await this.usersService.findByEmail(email);
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      throw new UnauthorizedException('Invalid credentials');
     }
+    const payload = { sub: user.id };
+    return this.jwtService.sign(payload);
+  }
 
-    async me(userId: number) {
-        return this.usersService.findById(userId);
-    }
+  async me(userId: number) {
+    return this.usersService.findById(userId);
+  }
 }

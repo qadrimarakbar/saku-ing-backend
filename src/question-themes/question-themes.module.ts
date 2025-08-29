@@ -5,9 +5,9 @@ import { QuestionThemesController } from './question-themes.controller';
 import { QuestionTheme } from './question-theme.entity';
 
 @Module({
-    imports: [TypeOrmModule.forFeature([QuestionTheme])],
-    controllers: [QuestionThemesController],
-    providers: [QuestionThemesService],
-    exports: [QuestionThemesService],
+  imports: [TypeOrmModule.forFeature([QuestionTheme])],
+  controllers: [QuestionThemesController],
+  providers: [QuestionThemesService],
+  exports: [QuestionThemesService],
 })
-export class QuestionThemesModule { }
+export class QuestionThemesModule {}

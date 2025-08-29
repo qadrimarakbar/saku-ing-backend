@@ -6,17 +6,17 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-    constructor(private configService: ConfigService) {
-        super({
-            jwtFromRequest: ExtractJwt.fromExtractors([
-                ExtractJwt.fromAuthHeaderAsBearerToken(),
-                (req: Request) => req.cookies['jwt'],
-            ]),
-            secretOrKey: configService.get<string>('JWT_SECRET_KEY'),
-        });
-    }
+  constructor(private configService: ConfigService) {
+    super({
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        (req: Request) => req.cookies['jwt'],
+      ]),
+      secretOrKey: configService.get<string>('JWT_SECRET_KEY'),
+    });
+  }
 
-    async validate(payload: any) {
-        return { id: payload.sub };
-    }
+  async validate(payload: any) {
+    return { id: payload.sub };
+  }
 }
